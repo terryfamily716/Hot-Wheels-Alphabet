@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Hot Wheels Alphabet</title>
+<title>Roosevelt's Hot Wheels Alphabet</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#1a1a2e;font-family:'Arial Black',sans-serif;overflow:hidden;height:100vh;touch-action:none}
@@ -29,13 +29,13 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <body>
 <div class="track">
 <div class="checkered"></div>
-<div class="title" id="title">HOT WHEELS ALPHABET</div>
+<div class="title" id="title">Roosevelt's Hot Wheels Alphabet</div>
 <div class="counter" id="counter">A - 1 of 26</div>
 <div class="lane" id="lane">
 <div class="letter" id="letter">A</div>
 <div class="car" id="car"><svg class="car-svg" id="carSvg" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="25" width="100" height="20" rx="5" fill="#ff0000"/><rect x="30" y="10" width="50" height="20" rx="5" fill="#ff0000"/><circle cx="30" cy="50" r="10" fill="#222"/><circle cx="90" cy="50" r="10" fill="#222"/><circle cx="30" cy="50" r="5" fill="#888"/><circle cx="90" cy="50" r="5" fill="#888"/></svg></div>
 </div>
-<div class="version">12.07.26 V0.06</div>
+<div class="version">12.07.26 V0.07</div>
 <div class="checkered-bottom"></div>
 <div class="controls">
 <button onclick="prevItem()">&#9664; BACK</button>
@@ -58,6 +58,23 @@ const carSvg=document.getElementById("carSvg");
 const counterEl=document.getElementById("counter");
 const titleEl=document.getElementById("title");
 const modeBtn=document.getElementById("modeBtn");
+let audioCtx=null;
+function playVroom(){
+try{
+if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();}
+const now=audioCtx.currentTime;
+const osc=audioCtx.createOscillator();
+const gain=audioCtx.createGain();
+osc.type="sawtooth";
+osc.frequency.setValueAtTime(80,now);
+osc.frequency.exponentialRampToValueAtTime(40,now+0.4);
+gain.gain.setValueAtTime(0.3,now);
+gain.gain.exponentialRampToValueAtTime(0.01,now+0.5);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start(now);
+osc.stop(now+0.5);
+}catch(e){}}
 function speak(text){
 try{
 const u=new SpeechSynthesisUtterance(text);
@@ -65,21 +82,21 @@ u.rate=0.8;
 u.pitch=1.2;
 speechSynthesis.cancel();
 speechSynthesis.speak(u);
-}catch(e){}
-}
+}catch(e){}}
 function showItem(){
 const items=isNumbers?numbers:letters;
-const label=isNumbers?"Number":"Letter";
 letterEl.textContent=items[idx];
 letterEl.classList.remove("pop");
 carSvg.querySelectorAll("rect").forEach(r=>r.setAttribute("fill",colors[idx%colors.length]));
 carEl.classList.remove("go");
+carEl.offsetWidth;
 counterEl.textContent=items[idx]+" - "+(idx+1)+" of "+items.length;
-titleEl.textContent=isNumbers?"HOT WHEELS NUMBERS":"HOT WHEELS ALPHABET";
+titleEl.textContent=isNumbers?"Roosevelt's Hot Wheels Numbers":"Roosevelt's Hot Wheels Alphabet";
 modeBtn.textContent=isNumbers?"LETTERS":"NUMBERS";
 setTimeout(()=>{
 letterEl.classList.add("pop");
 carEl.classList.add("go");
+playVroom();
 speak(items[idx]);
 },50);
 }
