@@ -39,7 +39,7 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <div class="letter-low" id="letterLow">a</div>
 </div>
 </div>
-<div class="version">12.07.26 V0.23</div>
+<div class="version">12.07.26 V0.24</div>
 <button class="auto-btn btn-auto" onclick="toggleAuto()" id="autoBtn">AUTO</button>
 <button class="mode-btn btn-mode" onclick="toggleMode()" id="modeBtn">NUMBERS</button>
 <button class="btn-back" onclick="prevItem()">&#9664; BACK</button>
@@ -62,18 +62,19 @@ const letterLowEl=document.getElementById("letterLow");
 const lettersEl=document.getElementById("letters");
 const titleEl=document.getElementById("title");
 const modeBtn=document.getElementById("modeBtn");
-function speak(text){
+function speak(text,rate,pitch){
 try{
+speechSynthesis.cancel();
+setTimeout(function(){
 const u=new SpeechSynthesisUtterance(text);
-u.rate=1.0;
-u.pitch=1.0;
+u.rate=rate||1.0;
+u.pitch=pitch||1.0;
 const voices=speechSynthesis.getVoices();
 const male=voices.find(v=>v.name.toLowerCase().includes("male")||v.name.toLowerCase().includes("david")||v.name.toLowerCase().includes("mark")||v.name.toLowerCase().includes("google us english"));
 if(male){u.voice=male;}
-speechSynthesis.cancel();
 speechSynthesis.speak(u);
+},120);
 }catch(e){}}
-speechSynthesis.onvoiceschanged=function(){speak(letters[0]);}
 function showItem(){
 const items=isNumbers?numbers:letters;
 if(!isNumbers){
@@ -120,25 +121,12 @@ idx=0;
 showItem();
 }
 function speakLove(){
-speechSynthesis.cancel();
-const u=new SpeechSynthesisUtterance(beepaLines[beepaLine]);
+const line=beepaLines[beepaLine];
 beepaLine=(beepaLine+1)%beepaLines.length;
-u.rate=0.6;
-u.pitch=0.8;
-const voices=speechSynthesis.getVoices();
-const male=voices.find(v=>v.name.toLowerCase().includes("male")||v.name.toLowerCase().includes("david")||v.name.toLowerCase().includes("mark")||v.name.toLowerCase().includes("google us english"));
-if(male){u.voice=male;}
-speechSynthesis.speak(u);
+speak(line,0.6,0.8);
 }
 function speakGigi(){
-speechSynthesis.cancel();
-const u=new SpeechSynthesisUtterance("Gigi loves you very much. Be nice to Gigi.");
-u.rate=0.6;
-u.pitch=0.8;
-const voices=speechSynthesis.getVoices();
-const male=voices.find(v=>v.name.toLowerCase().includes("male")||v.name.toLowerCase().includes("david")||v.name.toLowerCase().includes("mark")||v.name.toLowerCase().includes("google us english"));
-if(male){u.voice=male;}
-speechSynthesis.speak(u);
+speak("Gigi loves you very much. Be nice to Gigi.",0.6,0.8);
 }
 showItem();
 </script>
