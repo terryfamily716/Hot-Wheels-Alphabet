@@ -36,7 +36,7 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <div class="letter-low" id="letterLow">a</div>
 </div>
 </div>
-<div class="version">12.07.26 V0.15</div>
+<div class="version">12.07.26 V0.16</div>
 <button class="auto-btn btn-auto" onclick="toggleAuto()" id="autoBtn">AUTO</button>
 <button class="mode-btn btn-mode" onclick="toggleMode()" id="modeBtn">NUMBERS</button>
 <button class="btn-back" onclick="prevItem()">&#9664; BACK</button>
@@ -55,23 +55,6 @@ const letterLowEl=document.getElementById("letterLow");
 const lettersEl=document.getElementById("letters");
 const titleEl=document.getElementById("title");
 const modeBtn=document.getElementById("modeBtn");
-let audioCtx=null;
-function playVroom(){
-try{
-if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();}
-const now=audioCtx.currentTime;
-const osc=audioCtx.createOscillator();
-const gain=audioCtx.createGain();
-osc.type="sawtooth";
-osc.frequency.setValueAtTime(80,now);
-osc.frequency.exponentialRampToValueAtTime(40,now+0.4);
-gain.gain.setValueAtTime(0.3,now);
-gain.gain.exponentialRampToValueAtTime(0.01,now+0.5);
-osc.connect(gain);
-gain.connect(audioCtx.destination);
-osc.start(now);
-osc.stop(now+0.5);
-}catch(e){}}
 function speak(text){
 try{
 const u=new SpeechSynthesisUtterance(text);
@@ -96,7 +79,6 @@ titleEl.textContent=isNumbers?"Roosevelt's Learning Game from Beepa - Numbers":"
 modeBtn.textContent=isNumbers?"LETTERS":"NUMBERS";
 setTimeout(()=>{
 lettersEl.classList.add("pop");
-playVroom();
 speak(items[idx]);
 },50);
 }
@@ -130,7 +112,7 @@ function singAlphabet(){
 const song="A. B. C. D. E. F. G. H. I. J. K. L. M. N. O. P. Q. R. S. T. U. V. W. X. Y. Z.";
 try{
 const u=new SpeechSynthesisUtterance(song);
-u.rate=0.75;
+u.rate=0.5;
 u.pitch=1.0;
 speechSynthesis.cancel();
 speechSynthesis.speak(u);
