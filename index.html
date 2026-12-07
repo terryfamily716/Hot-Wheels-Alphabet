@@ -13,9 +13,9 @@ body{background:#1a1a2e;font-family:'Arial Black',sans-serif;overflow:hidden;hei
 .lane{position:relative;width:90%;height:180px;background:#333;border:8px solid #ffd700;border-radius:12px;overflow:hidden;box-shadow:0 0 30px rgba(255,215,0,0.5)}
 .letter{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:clamp(80px,22vw,160px);color:#fff;text-shadow:4px 4px 0 #000,-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000;z-index:2;transition:transform 0.3s cubic-bezier(0.68,-0.55,0.27,1.55)}
 .letter.pop{transform:translate(-50%,-50%) scale(1)}
-.car{position:absolute;top:50%;left:-120px;transform:translateY(-50%);font-size:clamp(50px,14vw,100px);z-index:3;transition:left 1.2s cubic-bezier(0.25,0.1,0.25,1)}
+.car{position:absolute;top:50%;left:-140px;transform:translateY(-50%);z-index:3;transition:left 1.2s cubic-bezier(0.25,0.1,0.25,1)}
 .car.go{left:calc(100% + 20px)}
-.car-color{display:inline-block}
+.car-svg{width:clamp(60px,16vw,120px);height:auto}
 .controls{position:absolute;bottom:80px;display:flex;gap:20px;z-index:5}
 button{font-family:'Arial Black',sans-serif;font-size:clamp(18px,5vw,28px);padding:15px 30px;border:4px solid #fff;border-radius:15px;background:#ff4500;color:#fff;cursor:pointer;box-shadow:0 6px 0 #8b0000;transition:all 0.1s}
 button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
@@ -31,7 +31,7 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <div class="counter" id="counter">A - 1 of 26</div>
 <div class="lane" id="lane">
 <div class="letter" id="letter">A</div>
-<div class="car" id="car"><span class="car-color" id="carColor">&#128663;</span></div>
+<div class="car" id="car"><svg class="car-svg" id="carSvg" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="25" width="100" height="20" rx="5" fill="#ff0000"/><rect x="30" y="10" width="50" height="20" rx="5" fill="#ff0000"/><circle cx="30" cy="50" r="10" fill="#222"/><circle cx="90" cy="50" r="10" fill="#222"/><circle cx="30" cy="50" r="5" fill="#888"/><circle cx="90" cy="50" r="5" fill="#888"/></svg></div>
 </div>
 <div class="checkered-bottom"></div>
 <div class="controls">
@@ -43,19 +43,17 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <script>
 const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const colors=['#ff0000','#00ff00','#0000ff','#ffff00','#ff00ff','#00ffff','#ff8800','#8800ff','#ff0088','#88ff00','#0088ff','#ff4444','#44ff44','#4444ff','#ffaa00','#aa00ff','#00ffaa','#ff0044','#44ffaa','#aa44ff','#ffaa44','#44aaff','#ff44aa','#aaff44','#44ffaa','#aa44ff'];
-const cars=['&#128663;','&#128664;','&#128665;','&#128666;','&#128667;','&#128668;','&#128669;','&#128670;','&#128671;','&#128672;','&#128673;','&#128674;','&#128675;','&#128676;','&#128677;','&#128678;','&#128679;','&#128680;','&#128681;','&#128682;','&#128683;','&#128684;','&#128685;','&#128686;','&#128687;','&#128688;'];
 let idx=0;
 let autoMode=false;
 let autoTimer=null;
 const letterEl=document.getElementById('letter);
 const carEl=document.getElementById('car);
-const carColorEl=document.getElementById('carColor);
+const carSvg=document.getElementById('carSvg);
 const counterEl=document.getElementById('counter);
 function showLetter(){
 letterEl.textContent=letters[idx];
 letterEl.classList.remove('pop);
-carColorEl.style.color=colors[idx];
-carColorEl.innerHTML=cars[idx%cars.length];
+carSvg.querySelectorAll('rect').forEach(r=>r.setAttribute('fill',colors[idx]));
 carEl.classList.remove('go);
 counterEl.textContent=letters[idx]+' - '+(idx+1)+' of 26';
 setTimeout(()=>{
