@@ -36,7 +36,7 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <div class="letter-low" id="letterLow">a</div>
 </div>
 </div>
-<div class="version">12.07.26 V0.16</div>
+<div class="version">12.07.26 V0.17</div>
 <button class="auto-btn btn-auto" onclick="toggleAuto()" id="autoBtn">AUTO</button>
 <button class="mode-btn btn-mode" onclick="toggleMode()" id="modeBtn">NUMBERS</button>
 <button class="btn-back" onclick="prevItem()">&#9664; BACK</button>
@@ -109,14 +109,18 @@ idx=0;
 showItem();
 }
 function singAlphabet(){
-const song="A. B. C. D. E. F. G. H. I. J. K. L. M. N. O. P. Q. R. S. T. U. V. W. X. Y. Z.";
-try{
-const u=new SpeechSynthesisUtterance(song);
-u.rate=0.5;
-u.pitch=1.0;
 speechSynthesis.cancel();
-speechSynthesis.speak(u);
-}catch(e){}}
+const songLetters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+let i=0;
+function nextLetter(){
+if(i<songLetters.length){
+speak(songLetters[i]);
+i++;
+setTimeout(nextLetter,900);
+}
+}
+nextLetter();
+}
 showItem();
 </script>
 </body>
