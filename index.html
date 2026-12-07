@@ -7,44 +7,44 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#1a1a2e;font-family:'Arial Black',sans-serif;overflow:hidden;height:100vh;touch-action:none}
-.track{position:relative;width:100vw;height:100vh;background:linear-gradient(180deg,#2d2d44 0%,#1a1a2e 100%);display:flex;align-items:center;justify-content:center;flex-direction:column}
-.lane{position:relative;width:min(90vw,400px);height:min(90vw,400px);border-radius:50%;background:#333;border:10px solid #ffd700;box-shadow:0 0 30px rgba(255,215,0,0.5);display:flex;align-items:center;justify-content:center}
-.letter{position:absolute;font-size:clamp(60px,18vw,120px);color:#fff;text-shadow:4px 4px 0 #000,-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000;z-index:2;transition:transform 0.3s cubic-bezier(0.68,-0.55,0.27,1.55)}
+.track{position:relative;width:100vw;height:100vh;background:linear-gradient(180deg,#2d2d44 0%,#1a1a2e 100%);display:flex;align-items:center;justify-content:center}
+.lane{position:relative;width:min(85vw,380px);height:min(85vw,380px);border-radius:50%;background:#333;border:10px solid #ffd700;box-shadow:0 0 30px rgba(255,215,0,0.5);display:flex;align-items:center;justify-content:center}
+.letter{position:absolute;font-size:clamp(80px,24vw,150px);color:#fff;text-shadow:4px 4px 0 #000,-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000;z-index:2;transition:transform 0.3s cubic-bezier(0.68,-0.55,0.27,1.55)}
 .letter.pop{transform:scale(1)}
-.car{position:absolute;top:50%;left:50%;z-index:3;transition:transform 4s linear;width:clamp(50px,12vw,90px)}
+.car{position:absolute;top:50%;left:50%;z-index:3;width:clamp(70px,16vw,110px);transition:transform 4s linear}
 .car-svg{width:100%;height:auto}
-.controls{position:absolute;bottom:60px;display:flex;gap:15px;z-index:5;flex-wrap:wrap;justify-content:center;max-width:95vw}
-button{font-family:'Arial Black',sans-serif;font-size:clamp(16px,4vw,24px);padding:12px 24px;border:4px solid #fff;border-radius:15px;background:#ff4500;color:#fff;cursor:pointer;box-shadow:0 6px 0 #8b0000;transition:all 0.1s}
+.btn-auto{position:absolute;top:20px;left:20px;z-index:5}
+.btn-mode{position:absolute;top:20px;right:20px;z-index:5}
+.btn-back{position:absolute;bottom:20px;left:20px;z-index:5}
+.btn-next{position:absolute;bottom:20px;right:20px;z-index:5}
+.btn-sing{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:5}
+button{font-family:'Arial Black',sans-serif;font-size:clamp(14px,3.5vw,20px);padding:10px 18px;border:4px solid #fff;border-radius:15px;background:#ff4500;color:#fff;cursor:pointer;box-shadow:0 6px 0 #8b0000;transition:all 0.1s;white-space:nowrap}
 button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 .auto-btn{background:#00bfff;box-shadow:0 6px 0 #0066a1}
 .mode-btn{background:#9400d3;box-shadow:0 6px 0 #4b0082}
 .sing-btn{background:#32cd32;box-shadow:0 6px 0 #228b22}
-.title{position:absolute;top:40px;color:#ffd700;font-size:clamp(20px,5vw,34px);text-shadow:3px 3px 0 #000;z-index:5;letter-spacing:2px;text-align:center;width:90vw}
-.counter{position:absolute;top:95px;color:#fff;font-size:clamp(14px,3.5vw,22px);z-index:5}
-.version{position:absolute;bottom:130px;color:#FFD700;font-size:10px;z-index:5;opacity:0.7}
+.title{position:absolute;top:15px;color:#ffd700;font-size:clamp(16px,4vw,26px);text-shadow:3px 3px 0 #000;z-index:5;letter-spacing:2px;text-align:center;width:100%}
+.version{position:absolute;bottom:70px;color:#FFD700;font-size:10px;z-index:5;opacity:0.7}
 </style>
 </head>
 <body>
 <div class="track">
 <div class="title" id="title">Roosevelt's Hot Wheels Alphabet</div>
-<div class="counter" id="counter">A - 1 of 26</div>
 <div class="lane" id="lane">
 <div class="letter" id="letter">A</div>
-<div class="car" id="car"><svg class="car-svg" id="carSvg" viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg"><path d="M15 30 Q10 30 8 25 Q5 18 15 15 L30 15 L40 8 Q50 5 70 5 Q90 5 100 12 L110 20 Q115 25 112 30 L105 30 Q100 35 90 35 L30 35 Q20 35 15 30 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5"/><circle cx="30" cy="38" r="7" fill="#1a1a1a"/><circle cx="30" cy="38" r="3" fill="#888888"/><circle cx="90" cy="38" r="7" fill="#1a1a1a"/><circle cx="90" cy="38" r="3" fill="#888888"/><rect x="45" y="12" width="25" height="8" rx="2" fill="#87ceeb" opacity="0.6"/></svg></div>
+<div class="car" id="car"><svg class="car-svg" id="carSvg" viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg"><path d="M10 32 Q5 32 3 27 Q2 20 12 16 L28 16 L38 9 Q48 6 68 6 Q88 6 98 13 L108 21 Q112 26 109 31 L102 31 Q97 36 87 36 L25 36 Q15 36 10 32 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5"/><path d="M12 30 Q8 30 6 26 Q5 21 13 18 L26 18 L35 12 Q44 9 62 9 Q80 9 90 15 L100 22 Q103 26 101 30 L95 30 Q90 34 82 34 L28 34 Q18 34 12 30 Z" fill="#ffffff" stroke="#333333" stroke-width="1" opacity="0.3"/><circle cx="28" cy="36" r="8" fill="#1a1a1a"/><circle cx="28" cy="36" r="4" fill="#888888"/><circle cx="92" cy="36" r="8" fill="#1a1a1a"/><circle cx="92" cy="36" r="4" fill="#888888"/><rect x="48" y="13" width="24" height="9" rx="2" fill="#87ceeb" opacity="0.5"/></svg></div>
 </div>
-<div class="version">12.07.26 V0.09</div>
-<div class="controls">
-<button onclick="prevItem()">&#9664; BACK</button>
-<button onclick="nextItem()">NEXT &#9654;</button>
-<button class="auto-btn" onclick="toggleAuto()" id="autoBtn">AUTO</button>
-<button class="mode-btn" onclick="toggleMode()" id="modeBtn">NUMBERS</button>
-<button class="sing-btn" onclick="singAlphabet()">SING</button>
-</div>
+<div class="version">12.07.26 V0.11</div>
+<button class="auto-btn btn-auto" onclick="toggleAuto()" id="autoBtn">AUTO</button>
+<button class="mode-btn btn-mode" onclick="toggleMode()" id="modeBtn">NUMBERS</button>
+<button class="btn-back" onclick="prevItem()">&#9664; BACK</button>
+<button class="btn-next" onclick="nextItem()">NEXT &#9654;</button>
+<button class="sing-btn btn-sing" onclick="singAlphabet()">SING</button>
 </div>
 <script>
 const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const numbers="0123456789".split("");
-const colors=["#ff0000","#00ff00","#0000ff","#ffff00","#ff00ff","#00ffff","#ff8800","#8800ff","#ff0088","#88ff00","#0088ff","#ff4444","#44ff44","#4444ff","#ffaa00","#aa00ff","#00ffaa","#ff0044","#44ffaa","#aa44ff","#ffaa44","#44aaff","#ff44aa","#aaff44","#44ffaa","#aa44ff"];
+const colors=["#ffffff","#00ff00"];
 let idx=0;
 let autoMode=false;
 let autoTimer=null;
@@ -54,7 +54,6 @@ let carDir=1;
 const letterEl=document.getElementById("letter");
 const carEl=document.getElementById("car");
 const carSvg=document.getElementById("carSvg");
-const counterEl=document.getElementById("counter");
 const titleEl=document.getElementById("title");
 const modeBtn=document.getElementById("modeBtn");
 const laneEl=document.getElementById("lane");
@@ -85,10 +84,9 @@ speechSynthesis.speak(u);
 }catch(e){}}
 function moveCar(){
 const laneSize=laneEl.offsetWidth/2;
-const radius=laneSize-30;
-carAngle+=carDir*2;
-if(carAngle>=360){carAngle=360;carDir=-1;}
-if(carAngle<=0){carAngle=0;carDir=1;}
+const radius=laneSize-35;
+carAngle+=carDir*1.5;
+if(carAngle>=360){carAngle=0;carDir=1;}
 const x=Math.cos(carAngle*Math.PI/180)*radius;
 const y=Math.sin(carAngle*Math.PI/180)*radius;
 carEl.style.transform="translate("+x+"px,"+y+"px) rotate("+carAngle+"deg)";
@@ -98,7 +96,6 @@ const items=isNumbers?numbers:letters;
 letterEl.textContent=items[idx];
 letterEl.classList.remove("pop");
 carSvg.querySelectorAll("path").forEach(p=>p.setAttribute("fill",colors[idx%colors.length]));
-counterEl.textContent=items[idx]+" - "+(idx+1)+" of "+items.length;
 titleEl.textContent=isNumbers?"Roosevelt's Hot Wheels Numbers":"Roosevelt's Hot Wheels Alphabet";
 modeBtn.textContent=isNumbers?"LETTERS":"NUMBERS";
 setTimeout(()=>{
