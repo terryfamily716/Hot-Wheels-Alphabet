@@ -30,9 +30,9 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <div class="counter" id="counter">A - 1 of 26</div>
 <div class="lane" id="lane">
 <div class="letter" id="letter">A</div>
-<div class="car" id="car"><svg class="car-svg" id="carSvg" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="25" width="100" height="20" rx="5" fill="#ff0000"/><rect x="30" y="10" width="50" height="20" rx="5" fill="#ff0000"/><circle cx="30" cy="50" r="10" fill="#222"/><circle cx="90" cy="50" r="10" fill="#222"/><circle cx="30" cy="50" r="5" fill="#888"/><circle cx="90" cy="50" r="5" fill="#888"/></svg></div>
+<div class="car" id="car"><svg class="car-svg" id="carSvg" viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg"><path d="M15 30 Q10 30 8 25 Q5 18 15 15 L30 15 L40 8 Q50 5 70 5 Q90 5 100 12 L110 20 Q115 25 112 30 L105 30 Q100 35 90 35 L30 35 Q20 35 15 30 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5"/><circle cx="30" cy="38" r="7" fill="#1a1a1a"/><circle cx="30" cy="38" r="3" fill="#888888"/><circle cx="90" cy="38" r="7" fill="#1a1a1a"/><circle cx="90" cy="38" r="3" fill="#888888"/><rect x="45" y="12" width="25" height="8" rx="2" fill="#87ceeb" opacity="0.6"/></svg></div>
 </div>
-<div class="version">12.07.26 V0.08</div>
+<div class="version">12.07.26 V0.09</div>
 <div class="controls">
 <button onclick="prevItem()">&#9664; BACK</button>
 <button onclick="nextItem()">NEXT &#9654;</button>
@@ -97,7 +97,7 @@ function showItem(){
 const items=isNumbers?numbers:letters;
 letterEl.textContent=items[idx];
 letterEl.classList.remove("pop");
-carSvg.querySelectorAll("rect").forEach(r=>r.setAttribute("fill",colors[idx%colors.length]));
+carSvg.querySelectorAll("path").forEach(p=>p.setAttribute("fill",colors[idx%colors.length]));
 counterEl.textContent=items[idx]+" - "+(idx+1)+" of "+items.length;
 titleEl.textContent=isNumbers?"Roosevelt's Hot Wheels Numbers":"Roosevelt's Hot Wheels Alphabet";
 modeBtn.textContent=isNumbers?"LETTERS":"NUMBERS";
