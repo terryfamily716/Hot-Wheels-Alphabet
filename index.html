@@ -17,12 +17,14 @@ body{background:#1a1a2e;font-family:'Arial Black',sans-serif;overflow:hidden;hei
 .btn-mode{position:absolute;top:70px;right:20px;z-index:5}
 .btn-back{position:absolute;bottom:20px;left:20px;z-index:5}
 .btn-next{position:absolute;bottom:20px;right:20px;z-index:5}
+.btn-gigi{position:absolute;bottom:75px;right:20px;z-index:5}
 .btn-love{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:5}
 button{font-family:'Arial Black',sans-serif;font-size:clamp(14px,3.5vw,20px);padding:10px 18px;border:4px solid #fff;border-radius:15px;background:#ff4500;color:#fff;cursor:pointer;box-shadow:0 6px 0 #8b0000;transition:all 0.1s;white-space:nowrap}
 button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 .auto-btn{background:#00bfff;box-shadow:0 6px 0 #0066a1}
 .mode-btn{background:#9400d3;box-shadow:0 6px 0 #4b0082}
 .love-btn{background:#32cd32;box-shadow:0 6px 0 #228b22}
+.gigi-btn{background:#32cd32;box-shadow:0 6px 0 #228b22}
 .title{position:absolute;top:15px;color:#ffd700;font-size:clamp(16px,4vw,26px);text-shadow:3px 3px 0 #000;z-index:5;letter-spacing:2px;text-align:center;width:100%}
 .version{position:absolute;bottom:70px;color:#FFD700;font-size:10px;z-index:5;opacity:0.7}
 </style>
@@ -36,11 +38,12 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <div class="letter-low" id="letterLow">a</div>
 </div>
 </div>
-<div class="version">12.07.26 V0.19</div>
+<div class="version">12.07.26 V0.20</div>
 <button class="auto-btn btn-auto" onclick="toggleAuto()" id="autoBtn">AUTO</button>
 <button class="mode-btn btn-mode" onclick="toggleMode()" id="modeBtn">NUMBERS</button>
 <button class="btn-back" onclick="prevItem()">&#9664; BACK</button>
 <button class="btn-next" onclick="nextItem()">NEXT &#9654;</button>
+<button class="gigi-btn btn-gigi" onclick="speakGigi()">Gigi</button>
 <button class="love-btn btn-love" onclick="speakLove()">Beepaw</button>
 </div>
 <script>
@@ -116,6 +119,16 @@ showItem();
 function speakLove(){
 speechSynthesis.cancel();
 const u=new SpeechSynthesisUtterance("Beepaw loves you very much.");
+u.rate=0.6;
+u.pitch=0.8;
+const voices=speechSynthesis.getVoices();
+const male=voices.find(v=>v.name.toLowerCase().includes("male")||v.name.toLowerCase().includes("david")||v.name.toLowerCase().includes("mark")||v.name.toLowerCase().includes("google us english"));
+if(male){u.voice=male;}
+speechSynthesis.speak(u);
+}
+function speakGigi(){
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance("Gigi loves you very much. Be nice to Gigi.");
 u.rate=0.6;
 u.pitch=0.8;
 const voices=speechSynthesis.getVoices();
