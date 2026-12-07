@@ -13,7 +13,7 @@ body{background:#1a1a2e;font-family:'Arial Black',sans-serif;overflow:hidden;hei
 .lane{position:relative;width:90%;height:180px;background:#333;border:8px solid #ffd700;border-radius:12px;overflow:hidden;box-shadow:0 0 30px rgba(255,215,0,0.5)}
 .letter{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:clamp(80px,22vw,160px);color:#fff;text-shadow:4px 4px 0 #000,-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000;z-index:2;transition:transform 0.3s cubic-bezier(0.68,-0.55,0.27,1.55)}
 .letter.pop{transform:translate(-50%,-50%) scale(1)}
-.car{position:absolute;top:50%;left:-140px;transform:translateY(-50%);z-index:3;transition:left 1.2s cubic-bezier(0.25,0.1,0.25,1)}
+.car{position:absolute;top:50%;left:-140px;transform:translateY(-50%);z-index:3;transition:left 2.5s cubic-bezier(0.25,0.1,0.25,1)}
 .car.go{left:calc(100% + 20px)}
 .car-svg{width:clamp(60px,16vw,120px);height:auto}
 .controls{position:absolute;bottom:80px;display:flex;gap:20px;z-index:5}
@@ -34,7 +34,7 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <div class="letter" id="letter">A</div>
 <div class="car" id="car"><svg class="car-svg" id="carSvg" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="25" width="100" height="20" rx="5" fill="#ff0000"/><rect x="30" y="10" width="50" height="20" rx="5" fill="#ff0000"/><circle cx="30" cy="50" r="10" fill="#222"/><circle cx="90" cy="50" r="10" fill="#222"/><circle cx="30" cy="50" r="5" fill="#888"/><circle cx="90" cy="50" r="5" fill="#888"/></svg></div>
 </div>
-<div class="version">12.07.26 V0.04</div>
+<div class="version">12.07.26 V0.05</div>
 <div class="checkered-bottom"></div>
 <div class="controls">
 <button onclick="prevLetter()">&#9664; BACK</button>
