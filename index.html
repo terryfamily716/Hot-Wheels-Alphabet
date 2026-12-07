@@ -3,20 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Roosevelt's Hot Wheels Alphabet</title>
+<title>Roosevelt's Learning Game from Beepa</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#1a1a2e;font-family:'Arial Black',sans-serif;overflow:hidden;height:100vh;touch-action:none}
 .track{position:relative;width:100vw;height:100vh;background:linear-gradient(180deg,#2d2d44 0%,#1a1a2e 100%);display:flex;align-items:center;justify-content:center}
-.lane{position:relative;width:min(85vw,380px);height:min(85vw,380px);border-radius:50%;background:#333;border:10px solid #ffd700;box-shadow:0 0 30px rgba(255,215,0,0.5);display:flex;align-items:center;justify-content:center}
-.letters{position:absolute;display:flex;align-items:center;gap:clamp(10px,3vw,20px);z-index:2}
-.letter{font-size:clamp(60px,18vw,110px);color:#fff;text-shadow:4px 4px 0 #000;transition:transform 0.3s cubic-bezier(0.68,-0.55,0.27,1.55);transform:scale(0)}
-.letter.pop{transform:scale(1)}
-.letter.small{font-size:clamp(40px,12vw,70px);color:#aaa}
-.car{position:absolute;top:50%;right:15px;z-index:3;width:clamp(100px,22vw,150px)}
-.car-svg{width:100%;height:auto}
-.sport{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);z-index:4;width:clamp(120px,25vw,180px);opacity:0;transition:opacity 0.3s}
-.sport.show{opacity:1}
+.lane{position:relative;width:min(90vw,420px);height:min(90vw,420px);border-radius:50%;background:#333;border:10px solid #ffd700;box-shadow:0 0 30px rgba(255,215,0,0.5);display:flex;align-items:center;justify-content:center}
+.letters{display:flex;align-items:center;justify-content:center;gap:clamp(15px,4vw,30px);z-index:2}
+.letter-cap{font-size:clamp(90px,26vw,170px);color:#fff;text-shadow:4px 4px 0 #000,-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000;transition:transform 0.3s cubic-bezier(0.68,-0.55,0.27,1.55);transform:scale(0)}
+.letter-low{font-size:clamp(70px,20vw,130px);color:#87ceeb;text-shadow:4px 4px 0 #000,-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000;transition:transform 0.3s cubic-bezier(0.68,-0.55,0.27,1.55);transform:scale(0)}
+.letters.pop .letter-cap,.letters.pop .letter-low{transform:scale(1)}
 .btn-auto{position:absolute;top:70px;left:20px;z-index:5}
 .btn-mode{position:absolute;top:70px;right:20px;z-index:5}
 .btn-back{position:absolute;bottom:20px;left:20px;z-index:5}
@@ -33,16 +29,14 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 </head>
 <body>
 <div class="track">
-<div class="title" id="title">Roosevelt's Hot Wheels Alphabet</div>
+<div class="title" id="title">Roosevelt's Learning Game from Beepa</div>
 <div class="lane" id="lane">
 <div class="letters" id="letters">
-<div class="letter" id="letterCap">A</div>
-<div class="letter small" id="letterLow">a</div>
+<div class="letter-cap" id="letterCap">A</div>
+<div class="letter-low" id="letterLow">a</div>
 </div>
-<div class="car" id="car"><svg class="car-svg" id="carSvg" viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg"><path d="M10 32 Q5 32 3 27 Q2 20 12 16 L28 16 L38 9 Q48 6 68 6 Q88 6 98 13 L108 21 Q112 26 109 31 L102 31 Q97 36 87 36 L25 36 Q15 36 10 32 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5"/><path d="M12 30 Q8 30 6 26 Q5 21 13 18 L26 18 L35 12 Q44 9 62 9 Q80 9 90 15 L100 22 Q103 26 101 30 L95 30 Q90 34 82 34 L28 34 Q18 34 12 30 Z" fill="#ffffff" stroke="#333333" stroke-width="1" opacity="0.3"/><circle cx="28" cy="36" r="8" fill="#1a1a1a"/><circle cx="28" cy="36" r="4" fill="#888888"/><circle cx="92" cy="36" r="8" fill="#1a1a1a"/><circle cx="92" cy="36" r="4" fill="#888888"/><rect x="48" y="13" width="24" height="9" rx="2" fill="#87ceeb" opacity="0.5"/></svg></div>
 </div>
-<div class="sport" id="sport"></div>
-<div class="version">12.07.26 V0.14</div>
+<div class="version">12.07.26 V0.15</div>
 <button class="auto-btn btn-auto" onclick="toggleAuto()" id="autoBtn">AUTO</button>
 <button class="mode-btn btn-mode" onclick="toggleMode()" id="modeBtn">NUMBERS</button>
 <button class="btn-back" onclick="prevItem()">&#9664; BACK</button>
@@ -52,21 +46,16 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <script>
 const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const numbers="0123456789".split("");
-const colors=["#ffffff","#00ff00"];
 let idx=0;
 let autoMode=false;
 let autoTimer=null;
 let isNumbers=false;
 const letterCapEl=document.getElementById("letterCap");
 const letterLowEl=document.getElementById("letterLow");
-const carEl=document.getElementById("car");
-const carSvg=document.getElementById("carSvg");
+const lettersEl=document.getElementById("letters");
 const titleEl=document.getElementById("title");
 const modeBtn=document.getElementById("modeBtn");
-const sportEl=document.getElementById("sport");
 let audioCtx=null;
-const baseballSVG="<svg viewBox=\"0 0 200 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"40\" cy=\"70\" r=\"12\" fill=\"#ffdbac\"/><rect x=\"30\" y=\"82\" width=\"20\" height=\"30\" rx=\"5\" fill=\"#1e90ff\"/><path d=\"M52 70 Q80 50 110 60 Q130 65 150 55\" stroke=\"#8b4513\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"160\" cy=\"40\" r=\"10\" fill=\"#ffffff\" stroke=\"#333\" stroke-width=\"1\"/><rect x=\"145\" y=\"95\" width=\"40\" height=\"8\" rx=\"3\" fill=\"#8b4513\"/><circle cx=\"30\" cy=\"100\" r=\"8\" fill=\"#00ff00\"/></svg>";
-const basketballSVG="<svg viewBox=\"0 0 200 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"40\" cy=\"75\" r=\"11\" fill=\"#ffdbac\"/><rect x=\"30\" y=\"86\" width=\"20\" height=\"26\" rx=\"5\" fill=\"#ff6347\"/><path d=\"M50 70 Q90 30 140 35 Q160 38 175 50\" stroke=\"#8b4513\" stroke-width=\"3\" fill=\"none\"/><ellipse cx=\"175\" cy=\"50\" rx=\"18\" ry=\"24\" fill=\"none\" stroke=\"#ff8c00\" stroke-width=\"4\"/><circle cx=\"175\" cy=\"50\" r=\"8\" fill=\"#ff8c00\"/></svg>";
 function playVroom(){
 try{
 if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();}
@@ -91,13 +80,6 @@ u.pitch=1.0;
 speechSynthesis.cancel();
 speechSynthesis.speak(u);
 }catch(e){}}
-function showSport(type){
-if(type==="baseball"){sportEl.innerHTML=baseballSVG;}
-else if(type==="basketball"){sportEl.innerHTML=basketballSVG;}
-else{sportEl.innerHTML="";return;}
-sportEl.classList.add("show");
-setTimeout(()=>sportEl.classList.remove("show"),2500);
-}
 function showItem(){
 const items=isNumbers?numbers:letters;
 if(!isNumbers){
@@ -110,17 +92,12 @@ letterCapEl.textContent=items[idx];
 letterLowEl.textContent="";
 letterCapEl.classList.remove("pop");
 }
-carSvg.querySelectorAll("path").forEach(p=>p.setAttribute("fill",colors[idx%colors.length]));
-titleEl.textContent=isNumbers?"Roosevelt's Hot Wheels Numbers":"Roosevelt's Hot Wheels Alphabet";
+titleEl.textContent=isNumbers?"Roosevelt's Learning Game from Beepa - Numbers":"Roosevelt's Learning Game from Beepa";
 modeBtn.textContent=isNumbers?"LETTERS":"NUMBERS";
 setTimeout(()=>{
-letterCapEl.classList.add("pop");
-letterLowEl.classList.add("pop");
+lettersEl.classList.add("pop");
 playVroom();
 speak(items[idx]);
-if(!isNumbers&&idx%5===4){showSport("baseball");}
-else if(!isNumbers&&idx%5===2){showSport("basketball");}
-else{showSport(null);}
 },50);
 }
 function nextItem(){
