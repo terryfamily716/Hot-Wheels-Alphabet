@@ -31,10 +31,10 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <div class="track">
 <div class="title" id="title">Roosevelt's Hot Wheels Alphabet</div>
 <div class="lane" id="lane">
-<div class="letter" id="letter">a</div>
+<div class="letter" id="letter">A</div>
 <div class="car" id="car"><svg class="car-svg" id="carSvg" viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg"><path d="M10 32 Q5 32 3 27 Q2 20 12 16 L28 16 L38 9 Q48 6 68 6 Q88 6 98 13 L108 21 Q112 26 109 31 L102 31 Q97 36 87 36 L25 36 Q15 36 10 32 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5"/><path d="M12 30 Q8 30 6 26 Q5 21 13 18 L26 18 L35 12 Q44 9 62 9 Q80 9 90 15 L100 22 Q103 26 101 30 L95 30 Q90 34 82 34 L28 34 Q18 34 12 30 Z" fill="#ffffff" stroke="#333333" stroke-width="1" opacity="0.3"/><circle cx="28" cy="36" r="8" fill="#1a1a1a"/><circle cx="28" cy="36" r="4" fill="#888888"/><circle cx="92" cy="36" r="8" fill="#1a1a1a"/><circle cx="92" cy="36" r="4" fill="#888888"/><rect x="48" y="13" width="24" height="9" rx="2" fill="#87ceeb" opacity="0.5"/></svg></div>
 </div>
-<div class="version">12.07.26 V0.12</div>
+<div class="version">12.07.26 V0.13</div>
 <button class="auto-btn btn-auto" onclick="toggleAuto()" id="autoBtn">AUTO</button>
 <button class="mode-btn btn-mode" onclick="toggleMode()" id="modeBtn">NUMBERS</button>
 <button class="btn-back" onclick="prevItem()">&#9664; BACK</button>
@@ -42,7 +42,7 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <button class="sing-btn btn-sing" onclick="singAlphabet()">SING</button>
 </div>
 <script>
-const letters="abcdefghijklmnopqrstuvwxyz".split("");
+const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const numbers="0123456789".split("");
 const colors=["#ffffff","#00ff00"];
 let idx=0;
