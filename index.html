@@ -11,10 +11,10 @@ body{background:#1a1a2e;font-family:'Arial Black',sans-serif;overflow:hidden;hei
 .lane{position:relative;width:min(85vw,380px);height:min(85vw,380px);border-radius:50%;background:#333;border:10px solid #ffd700;box-shadow:0 0 30px rgba(255,215,0,0.5);display:flex;align-items:center;justify-content:center}
 .letter{position:absolute;font-size:clamp(80px,24vw,150px);color:#fff;text-shadow:4px 4px 0 #000,-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000;z-index:2;transition:transform 0.3s cubic-bezier(0.68,-0.55,0.27,1.55)}
 .letter.pop{transform:scale(1)}
-.car{position:absolute;top:50%;left:50%;z-index:3;width:clamp(70px,16vw,110px);transition:transform 4s linear}
+.car{position:absolute;top:50%;right:30px;z-index:3;width:clamp(90px,20vw,140px)}
 .car-svg{width:100%;height:auto}
-.btn-auto{position:absolute;top:20px;left:20px;z-index:5}
-.btn-mode{position:absolute;top:20px;right:20px;z-index:5}
+.btn-auto{position:absolute;top:70px;left:20px;z-index:5}
+.btn-mode{position:absolute;top:70px;right:20px;z-index:5}
 .btn-back{position:absolute;bottom:20px;left:20px;z-index:5}
 .btn-next{position:absolute;bottom:20px;right:20px;z-index:5}
 .btn-sing{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:5}
@@ -31,10 +31,10 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <div class="track">
 <div class="title" id="title">Roosevelt's Hot Wheels Alphabet</div>
 <div class="lane" id="lane">
-<div class="letter" id="letter">A</div>
+<div class="letter" id="letter">a</div>
 <div class="car" id="car"><svg class="car-svg" id="carSvg" viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg"><path d="M10 32 Q5 32 3 27 Q2 20 12 16 L28 16 L38 9 Q48 6 68 6 Q88 6 98 13 L108 21 Q112 26 109 31 L102 31 Q97 36 87 36 L25 36 Q15 36 10 32 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5"/><path d="M12 30 Q8 30 6 26 Q5 21 13 18 L26 18 L35 12 Q44 9 62 9 Q80 9 90 15 L100 22 Q103 26 101 30 L95 30 Q90 34 82 34 L28 34 Q18 34 12 30 Z" fill="#ffffff" stroke="#333333" stroke-width="1" opacity="0.3"/><circle cx="28" cy="36" r="8" fill="#1a1a1a"/><circle cx="28" cy="36" r="4" fill="#888888"/><circle cx="92" cy="36" r="8" fill="#1a1a1a"/><circle cx="92" cy="36" r="4" fill="#888888"/><rect x="48" y="13" width="24" height="9" rx="2" fill="#87ceeb" opacity="0.5"/></svg></div>
 </div>
-<div class="version">12.07.26 V0.11</div>
+<div class="version">12.07.26 V0.12</div>
 <button class="auto-btn btn-auto" onclick="toggleAuto()" id="autoBtn">AUTO</button>
 <button class="mode-btn btn-mode" onclick="toggleMode()" id="modeBtn">NUMBERS</button>
 <button class="btn-back" onclick="prevItem()">&#9664; BACK</button>
@@ -42,21 +42,18 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8b0000}
 <button class="sing-btn btn-sing" onclick="singAlphabet()">SING</button>
 </div>
 <script>
-const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const letters="abcdefghijklmnopqrstuvwxyz".split("");
 const numbers="0123456789".split("");
 const colors=["#ffffff","#00ff00"];
 let idx=0;
 let autoMode=false;
 let autoTimer=null;
 let isNumbers=false;
-let carAngle=0;
-let carDir=1;
 const letterEl=document.getElementById("letter");
 const carEl=document.getElementById("car");
 const carSvg=document.getElementById("carSvg");
 const titleEl=document.getElementById("title");
 const modeBtn=document.getElementById("modeBtn");
-const laneEl=document.getElementById("lane");
 let audioCtx=null;
 function playVroom(){
 try{
@@ -77,20 +74,11 @@ osc.stop(now+0.5);
 function speak(text){
 try{
 const u=new SpeechSynthesisUtterance(text);
-u.rate=0.8;
-u.pitch=1.2;
+u.rate=1.0;
+u.pitch=1.0;
 speechSynthesis.cancel();
 speechSynthesis.speak(u);
 }catch(e){}}
-function moveCar(){
-const laneSize=laneEl.offsetWidth/2;
-const radius=laneSize-35;
-carAngle+=carDir*1.5;
-if(carAngle>=360){carAngle=0;carDir=1;}
-const x=Math.cos(carAngle*Math.PI/180)*radius;
-const y=Math.sin(carAngle*Math.PI/180)*radius;
-carEl.style.transform="translate("+x+"px,"+y+"px) rotate("+carAngle+"deg)";
-}
 function showItem(){
 const items=isNumbers?numbers:letters;
 letterEl.textContent=items[idx];
@@ -134,12 +122,11 @@ function singAlphabet(){
 const song="A. B. C. D. E. F. G. H. I. J. K. L. M. N. O. P. Q. R. S. T. U. V. W. X. Y. Z.";
 try{
 const u=new SpeechSynthesisUtterance(song);
-u.rate=0.7;
-u.pitch=1.3;
+u.rate=0.75;
+u.pitch=1.0;
 speechSynthesis.cancel();
 speechSynthesis.speak(u);
 }catch(e){}}
-setInterval(moveCar,50);
 showItem();
 </script>
 </body>
